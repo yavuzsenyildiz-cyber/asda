@@ -4,7 +4,7 @@ export const HOTEL = {
   city: 'Aydın',
   // Resepsiyonun normal telefon numarası (internet yoksa yedek arama için)
   phone: '+90 256 000 00 00',
-  wifi: { name: 'CDRoyale-Guest', password: 'buraya-wifi-sifresi' },
+  wifi: { name: 'SUPERONLINE_Wi-Fi_E010_Plus_5G', password: '2KtEhRdh34' },
   breakfast: '10:00 – 12:30',
   checkout: '12:00',
 };
