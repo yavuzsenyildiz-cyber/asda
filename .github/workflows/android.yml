@@ -2,7 +2,7 @@ name: Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [cdroyale-app]
   workflow_dispatch:
 
 permissions:
@@ -31,9 +31,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../CDRoyale.apk
-      - name: İndirme bağlantısını güncelle (Releases > latest)
+      - name: İndirme bağlantısını güncelle (Releases > cdroyale-apk)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest CDRoyale.apk --title "CD Royale Hotel – son sürüm" --notes "Tablete/telefona indirip kurun: CDRoyale.apk"
+          gh release delete cdroyale-apk --yes --cleanup-tag || true
+          gh release create cdroyale-apk CDRoyale.apk --target "$GITHUB_SHA" --title "CD Royale Hotel – son sürüm" --notes "Tablete/telefona indirip kurun: CDRoyale.apk"
