@@ -5,7 +5,7 @@ export const HOTEL = {
   // Resepsiyonun normal telefon numarası (internet yoksa yedek arama için)
   phone: '+90 256 000 00 00',
   wifi: { name: 'CDRoyale-Guest', password: 'buraya-wifi-sifresi' },
-  breakfast: '07:00 – 10:30',
+  breakfast: '10:00 – 12:30',
   checkout: '12:00',
 };
 
