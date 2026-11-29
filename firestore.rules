@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Personel: Firebase Console'da staff/{uid} belgesi eklenmiş kullanıcılar
+    function isStaff() { return signedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid)); }
+    function isOwner(threadId) { return signedIn() && request.auth.uid == threadId; }
+
+    match /staff/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false; // yalnızca Console'dan
+    }
+
+    // Her misafirin tek sohbeti: threads/{misafirUid}
+    match /threads/{threadId} {
+      allow read: if isOwner(threadId) || isStaff();
+      allow create, update: if isOwner(threadId) || isStaff();
+      allow delete: if isStaff();
+
+      match /messages/{msgId} {
+        allow read: if isOwner(threadId) || isStaff();
+        allow create: if (isOwner(threadId) && request.resource.data.from == 'guest')
+                      || (isStaff() && request.resource.data.from == 'staff');
+        allow update, delete: if isStaff();
+      }
+    }
+
+    match /requests/{id} {
+      allow read: if isStaff() || (signedIn() && resource.data.threadId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.threadId == request.auth.uid
+                    && request.resource.data.status == 'new';
+      allow update, delete: if isStaff();
+    }
+
+    match /calls/{id} {
+      allow read: if isStaff() || (signedIn() && resource.data.threadId == request.auth.uid);
+      allow create: if isStaff() || (signedIn() && request.resource.data.threadId == request.auth.uid);
+      allow update: if isStaff() || (signedIn() && resource.data.threadId == request.auth.uid);
+
+      match /candidates/{cid} {
+        allow read, create: if isStaff()
+          || (signedIn() && get(/databases/$(database)/documents/calls/$(id)).data.threadId == request.auth.uid);
+      }
+    }
+  }
+}

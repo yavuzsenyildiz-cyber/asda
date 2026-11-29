@@ -1,0 +1,8 @@
+{
+  "appId": "com.cdroyale.aydin",
+  "appName": "CD Royale Hotel",
+  "webDir": "dist-p2p",
+  "android": {
+    "allowMixedContent": false
+  }
+}
